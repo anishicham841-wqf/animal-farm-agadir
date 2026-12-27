@@ -1,0 +1,71 @@
+@font-face { font-family: "Anybody"; src: url(../fonts/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root { --bg: #ffc94a; --ink: #0b2540; --gutter: clamp(1.25rem, 5vw, 5rem); --fast: .18s; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.55 "Figtree", sans-serif; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; padding: .75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.nav { position: fixed; z-index: 3; top: 0; right: 0; display: flex; gap: clamp(1rem, 2vw, 2rem); padding: 1.25rem var(--gutter); }
+.nav a { font-weight: 600; text-decoration: none; padding: .35rem 0; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.figure { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; padding: 5rem var(--gutter) 2rem 0; }
+.figure svg { width: 100%; height: 100%; max-height: 720px; overflow: visible; }
+.panels { grid-column: 1; grid-row: 1; padding-left: var(--gutter); }
+.panel { min-height: 125vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; }
+.panel:first-child, .panel:last-child { min-height: 100vh; min-height: 100svh; }
+
+h1, h2 { font-family: "Anybody", sans-serif; font-weight: 850; text-wrap: balance; }
+h1 { font-stretch: 125%; font-size: clamp(2.75rem, 6.3vw, 6.75rem); line-height: .92; letter-spacing: -.03em; }
+h1 span { display: block; }
+h2 { font-stretch: 115%; font-size: clamp(2rem, 3.9vw, 4rem); line-height: 1; letter-spacing: -.02em; }
+.panel p, .panel ul { max-width: 32rem; }
+.lead { font-size: 1.3rem; line-height: 1.45; }
+.notes { padding-left: 1.2rem; list-style: square; }
+.notes li + li { margin-top: .5rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+.btn { font: 700 1.0625rem/1.2 "Figtree", sans-serif; display: inline-block; padding: 1rem 1.4rem; border: 2px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; transition: transform var(--fast), background-color var(--fast), color var(--fast); }
+.btn.alt { background: transparent; color: var(--ink); }
+.btn:hover { background: #1d46c2; border-color: #1d46c2; color: #fff; }
+.btn:active { transform: translateY(2px); }
+.btn[hidden] { display: none; }
+address { font-style: normal; font-size: 1.5rem; line-height: 1.35; font-weight: 600; }
+[data-contact] { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; }
+[data-contact]:empty { display: none; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+[data-status] { min-height: 1.55em; }
+
+@media (max-width: 760px) {
+  .nav { left: 0; justify-content: space-between; padding-block: .75rem; }
+  .stage { display: block; }
+  .figure { height: 46vh; height: 46svh; padding: 3.5rem var(--gutter) .75rem; background: var(--bg); z-index: 2; }
+  .panels { padding: 0 var(--gutter); }
+  .panel, .panel:last-child { min-height: 100svh; justify-content: flex-start; padding-top: 2rem; scroll-margin-top: 46svh; gap: 1.1rem; }
+  .panel:first-child { min-height: 75svh; padding-top: 1rem; }
+  .panel:last-child { min-height: 54svh; padding-bottom: 2rem; }
+  h1 { font-size: clamp(2.4rem, 12.5vw, 4.5rem); }
+  .lead { font-size: 1.125rem; }
+}
+.nowrap { white-space: nowrap; }
+
+/* Politique de confidentialité */
+.policy-link { font-size: 1rem; }
+.legal-page { --bg: #fff; }
+.legal-head { background: #ffc94a; padding: 1.25rem var(--gutter); }
+.legal-head a { font: 850 1.25rem/1.2 "Anybody", sans-serif; font-stretch: 115%; text-decoration: none; }
+.legal-head a:hover { text-decoration: underline; }
+.legal { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); max-width: calc(44rem + 2 * var(--gutter)); overflow-wrap: break-word; }
+.legal h1 { font-size: clamp(1.9rem, 5vw, 3.5rem); line-height: 1.02; margin-bottom: 1.5rem; }
+.legal h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.15; letter-spacing: -.01em; margin: 2.75rem 0 .75rem; }
+.legal p + p, .legal ul + p { margin-top: 1rem; }
+.legal mark { background: #ffe08a; color: inherit; padding: .05em .2em; }
+.legal .legal-back { margin-top: 3rem; }
